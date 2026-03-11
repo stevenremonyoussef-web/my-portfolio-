@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steven Remon | Brand Identity & Social Media Expert</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        peacock: {
+                            deep: '#003153',
+                            blue: '#005f73',
+                            teal: '#0a9396',
+                            emerald: '#94d2bd',
+                            gold: '#ee9b00',
+                            glow: '#001219',
+                            card: '#011c27'
+                        },
+                        primary: '#ffffff',
+                        secondary: '#94a3b8',
+                        canvas: '#001219',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { scroll-behavior: smooth; cursor: default; background-color: #001219; color: #ffffff; }
+        
+        .text-peacock-gradient {
+            background: linear-gradient(to right, #0a9396, #94d2bd, #ee9b00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            background: rgba(0, 18, 25, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(10, 147, 150, 0.15);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: #ee9b00;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1.2s cubic-bezier(0.17, 0.55, 0.55, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        .blob {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(10, 147, 150, 0.15) 0%, rgba(0, 18, 25, 0) 70%);
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: -1;
+            animation: float 15s infinite alternate;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(100px, 50px) scale(1.1); }
+        }
+
+        .modern-frame {
+            position: relative;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(148, 210, 189, 0.2);
+            border-radius: 2.5rem;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.8);
+        }
+
+        .profile-img-container {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 2.2rem;
+            background: #003153;
+        }
+
+        .profile-img-focus {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.8s ease;
+        }
+
+        .skill-badge {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1.25rem;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #001219; }
+        ::-webkit-scrollbar-thumb { background: #0a9396; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-canvas text-primary font-sans antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 px-10 py-6">
+        <div class="max-w-[1800px] mx-auto flex justify-between items-center">
+            <div class="flex flex-col items-start">
+                <a href="#" class="font-black text-2xl tracking-[0.3em] uppercase text-white leading-none">
+                    STEVEN <span class="text-peacock-gold">REMON</span>
+                </a>
+            </div>
+            
+            <!-- Updated Tabs -->
+            <div class="hidden lg:flex items-center gap-10 text-[10px] font-bold uppercase tracking-[0.3em]">
+                <button onclick="scrollToSection('about')" class="nav-link text-white/60 hover:text-white">ABOUT</button>
+                <button onclick="scrollToSection('skills')" class="nav-link text-white/60 hover:text-white">SKILLS</button>
+                <button onclick="scrollToSection('experience')" class="nav-link text-white/60 hover:text-white">EXPERIENCE</button>
+                <button onclick="scrollToSection('contact')" class="nav-link text-white/60 hover:text-white">CONTACT ME</button>
+                <a href="https://www.linkedin.com/in/steven-remon" target="_blank" class="bg-peacock-gold text-peacock-glow px-6 py-2 rounded-full hover:bg-white transition-all">LET'S TALK</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col justify-center items-center px-6 relative overflow-hidden text-center pt-28">
+        <div class="blob" style="top: 10%; left: -10%;"></div>
+        <div class="blob" style="bottom: 10%; right: -10%; animation-delay: 5s;"></div>
+        
+        <div class="z-10 max-w-7xl"> 
+            <div class="reveal mb-14 flex justify-center">
+                <div class="modern-frame w-64 h-64 md:w-80 md:h-80">
+                    <div class="profile-img-container">
+                        <img src="https://lh3.googleusercontent.com/d/1bBkA0dAEaBUQndNn6qu_VrwZt81woB8H" 
+                             alt="Steven Remon" 
+                             class="profile-img-focus">
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal inline-flex items-center gap-4 px-10 py-3 rounded-full border border-white/10 bg-white/5 backdrop-blur-2xl mb-12">
+                <span class="text-peacock-emerald text-[11px] font-black uppercase tracking-[0.6em]">Brand Identity & Social Media Specialist</span>
+            </div>
+            
+            <h1 class="reveal font-serif text-6xl md:text-[9rem] italic font-bold leading-[0.8] text-white tracking-tighter">
+                Visualizing Brands. <br> 
+                <span class="text-peacock-gradient not-italic">Winning Socials.</span>
+            </h1>
+            
+            <p class="reveal max-w-4xl mx-auto text-secondary text-xl md:text-2xl font-light mt-14 leading-relaxed italic">
+                A specialist in transforming business visions into <strong class="text-white">iconic brand identities</strong> and viral <strong class="text-white">social media systems</strong>. Bridging high-end fashion design with modern digital marketing.
+            </p>
+            
+            <div class="reveal pt-20">
+                <button onclick="scrollToSection('about')" class="animate-bounce inline-block border border-white/20 p-4 rounded-full">
+                    <svg class="w-6 h-6 text-peacock-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (NOW FIRST) -->
+    <section id="about" class="py-48 bg-canvas relative">
+        <div class="container mx-auto px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-20 items-start">
+                    
+                    <div class="lg:col-span-7 reveal space-y-16">
+                        <div class="space-y-8">
+                            <h3 class="text-peacock-gold font-black text-[11px] uppercase tracking-[0.6em]">The Profile</h3>
+                            <h2 class="font-serif text-6xl md:text-8xl italic font-bold text-white leading-tight">Beyond the <br> Canvas.</h2>
+                        </div>
+                        
+                        <div class="space-y-10 text-xl font-light text-secondary leading-relaxed max-w-2xl">
+                            <p class="text-2xl italic font-serif text-white border-l-4 border-peacock-gold pl-8 py-2">
+                                Creative and motivated <strong class="text-peacock-gold">Graphic Design Specialist</strong> with a deep-rooted passion for visual architecture.
+                            </p>
+                            
+                            <p>
+                                I specialize in crafting <strong class="text-white">Modern Brand Identities</strong> that don't just look good, but tell a story. My approach combines technical precision in Adobe tools with a keen eye for current design trends, ensuring every logo and social media asset resonates with its target audience.
+                            </p>
+
+                            <p>
+                                Currently, I am expanding my intellectual horizons at <strong class="text-white">Cairo University</strong> (Department of Hebrew, 2023-2027), which sharpens my analytical thinking and cultural understanding—skills I translate directly into my design work.
+                            </p>
+
+                            <p>
+                                My selection for the <strong class="text-white">Digital Egypt Pioneers Initiative (DEPI)</strong> by MCIT marks a pivotal turn in my professional path, empowering me to deliver world-class design solutions for international clients, resulting in over <strong class="text-peacock-gold">$300 in global sales</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5">
+                        <div class="reveal p-12 rounded-[3.5rem] bg-peacock-card border border-white/5 shadow-2xl sticky top-32">
+                            <h4 class="text-peacock-gold font-bold uppercase text-[10px] tracking-[0.5em] mb-10 italic">Core Expertise</h4>
+                            <div class="space-y-12">
+                                <div class="group border-b border-white/5 pb-6">
+                                    <h5 class="text-white font-bold text-lg mb-2">Brand Architecture</h5>
+                                    <p class="text-secondary text-sm">Crafting cohesive visual systems, from logo design to full brand guidelines.</p>
+                                </div>
+                                <div class="group border-b border-white/5 pb-6">
+                                    <h5 class="text-white font-bold text-lg mb-2">Social Media Strategy</h5>
+                                    <p class="text-secondary text-sm">Designing high-engagement assets for TikTok, Instagram, and Facebook ads.</p>
+                                </div>
+                                <div class="group border-b border-white/5 pb-6">
+                                    <h5 class="text-white font-bold text-lg mb-2">Merchandise Graphics</h5>
+                                    <p class="text-secondary text-sm">Translating digital art into high-quality physical fashion products.</p>
+                                </div>
+                                <div class="group">
+                                    <h5 class="text-white font-bold text-lg mb-2">Languages</h5>
+                                    <div class="flex flex-wrap gap-2 mt-3">
+                                        <span class="skill-badge">Arabic</span>
+                                        <span class="skill-badge">English</span>
+                                        <span class="skill-badge">Hebrew</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-48 bg-peacock-glow/50 border-y border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16">
+                <div class="reveal">
+                    <h4 class="text-peacock-gold font-black text-xs uppercase tracking-[0.5em] mb-8">Technical Arsenal</h4>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="skill-badge">Adobe Photoshop</span>
+                        <span class="skill-badge">Adobe Illustrator</span>
+                        <span class="skill-badge">Adobe InDesign</span>
+                        <span class="skill-badge">Adobe Lightroom</span>
+                    </div>
+                </div>
+                <div class="reveal" style="transition-delay: 0.2s;">
+                    <h4 class="text-peacock-gold font-black text-xs uppercase tracking-[0.5em] mb-8">Creative Focus</h4>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="skill-badge">Brand Identity Design</span>
+                        <span class="skill-badge">Social Media Content</span>
+                        <span class="skill-badge">Logo Construction</span>
+                        <span class="skill-badge">Advanced Typography</span>
+                        <span class="skill-badge">Print & Layout Design</span>
+                    </div>
+                </div>
+                <div class="reveal" style="transition-delay: 0.4s;">
+                    <h4 class="text-peacock-gold font-black text-xs uppercase tracking-[0.5em] mb-8">Human Skills</h4>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="skill-badge">Creative Problem Solving</span>
+                        <span class="skill-badge">Client Collaboration</span>
+                        <span class="skill-badge">Time Management</span>
+                        <span class="skill-badge">Presentation Design</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-48 bg-canvas">
+        <div class="container mx-auto px-6">
+            <div class="mb-32 reveal">
+                <h3 class="text-peacock-gold font-black text-[11px] uppercase tracking-[0.6em] mb-6">Professional Milestone</h3>
+                <h2 class="font-serif text-6xl md:text-8xl italic font-bold text-white">Career Evolution.</h2>
+            </div>
+
+            <div class="space-y-16">
+                <!-- Black Pink Store -->
+                <div class="reveal group relative p-12 bg-white/[0.02] border border-white/5 rounded-[3rem] hover:bg-peacock-card transition-all">
+                    <div class="flex flex-col md:flex-row md:justify-between mb-8">
+                        <div>
+                            <h4 class="text-4xl font-bold text-white mb-2">Graphic Design Specialist</h4>
+                            <p class="text-peacock-emerald font-bold tracking-widest uppercase text-xs">Black Pink Store | 2023 - 2026</p>
+                        </div>
+                        <span class="text-peacock-gold font-serif italic text-xl mt-4 md:mt-0 underline">Brand & Socials Lead</span>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <ul class="text-secondary space-y-4 text-lg font-light leading-relaxed">
+                            <li>• <strong class="text-white underline decoration-peacock-teal">Social Media Supremacy:</strong> Designed comprehensive visual systems for Instagram, TikTok, and Facebook, driving record engagement and traffic.</li>
+                            <li>• <strong class="text-white underline decoration-peacock-teal">Brand Identity Management:</strong> Curated and evolved the visual voice of the brand across all physical and digital touchpoints.</li>
+                        </ul>
+                        <ul class="text-secondary space-y-4 text-lg font-light leading-relaxed">
+                            <li>• <strong class="text-white underline decoration-peacock-teal">Fashion Production:</strong> Bridged the gap between design and production, overseeing technical specs for Screen Printing and DTG.</li>
+                            <li>• <strong class="text-white underline decoration-peacock-teal">Merchant Graphics:</strong> Created high-end typography and artwork for flagship clothing lines.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- DEPI/Freelance -->
+                <div class="reveal group relative p-12 bg-white/[0.02] border border-white/5 rounded-[3rem] hover:bg-peacock-card transition-all">
+                    <div class="flex flex-col md:flex-row md:justify-between mb-8">
+                        <div>
+                            <h4 class="text-4xl font-bold text-white mb-2">International Freelance Designer</h4>
+                            <p class="text-peacock-emerald font-bold tracking-widest uppercase text-xs">DEPI Achievement | 2025 - 2026</p>
+                        </div>
+                        <span class="text-peacock-gold font-serif italic text-xl mt-4 md:mt-0 underline">Global Success</span>
+                    </div>
+                    <p class="text-secondary text-xl font-light leading-relaxed max-w-4xl">
+                        Leveraging the intensive training from the <strong class="text-white">Ministry of Communications (MCIT)</strong>, I built a thriving freelance practice. I delivered high-stakes <strong class="text-white">Brand Identities</strong> and <strong class="text-white">Marketing Assets</strong> for international clients, consistently exceeding sales targets and maintaining a Good academic standing at Cairo University simultaneously.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-48 bg-peacock-gold text-peacock-glow text-center relative overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <h3 class="reveal text-[11px] font-black uppercase tracking-[0.6em] mb-10 opacity-60">Let's build your brand together</h3>
+            <h2 class="reveal font-serif text-6xl md:text-[9rem] italic font-bold leading-[0.85] mb-20">Contact <br> Me.</h2>
+            <div class="reveal space-y-8">
+                <a href="mailto:stevenremon96@gmail.com" class="text-2xl md:text-5xl font-black underline decoration-4 underline-offset-8 hover:text-white transition-all block">stevenremon96@gmail.com</a>
+                <p class="text-2xl md:text-3xl font-bold tracking-widest mt-8">+20 128 0405 327</p>
+                <div class="pt-10 flex justify-center gap-6">
+                    <a href="https://www.linkedin.com/in/steven-remon" target="_blank" class="text-xs font-black uppercase tracking-[0.4em] border-2 border-peacock-glow px-10 py-4 rounded-full hover:bg-peacock-glow hover:text-white transition-all">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 bg-canvas text-center border-t border-white/5">
+        <p class="text-[9px] font-bold text-white/20 uppercase tracking-[1em]">STEVEN REMON — BRAND IDENTITY SPECIALIST — GIZA, EGYPT — © 2026</p>
+    </footer>
+
+    <script>
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll(".reveal");
+            reveals.forEach((el) => {
+                const windowHeight = window.innerHeight;
+                const revealTop = el.getBoundingClientRect().top;
+                if (revealTop < windowHeight - 80) {
+                    el.classList.add("active");
+                }
+            });
+        }
+
+        function scrollToSection(id) {
+            const target = document.getElementById(id);
+            if (target) {
+                const offset = 80;
+                const bodyRect = document.body.getBoundingClientRect().top;
+                const elementRect = target.getBoundingClientRect().top;
+                const elementPosition = elementRect - bodyRect;
+                const offsetPosition = elementPosition - offset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                });
+            }
+        }
+
+        window.onload = () => {
+            revealOnScroll();
+            window.addEventListener("scroll", revealOnScroll);
+        };
+    </script>
+</body>
+</html>
